@@ -2,11 +2,13 @@ import React from "react";
 import { View, Text, Image, StyleSheet } from "react-native";
 import foto from "../img/foto";
 
-export default function CartaoUsuario({ nome, cargo, imagem }) {
+export default function CartaoUsuario({ nome, cargo, imagem ,cor}) {
     return (
-        <View style={estilos.cartao}>
-            <Image source={foto[imagem]} style={estilos.foto} />
-            <Text style={estilos.nome}>{nome}</Text>
+        <View style={[estilos.cartao,{backgroundColor: cor}]}>
+            <View style={estilos.header}>
+                <Image source={foto[imagem]} style={estilos.foto}/> 
+                <Text style={estilos.nome}>{nome}</Text>
+            </View>
             <Text style={estilos.descricao}>{cargo}</Text>
         </View>
     )
@@ -17,20 +19,21 @@ export default function CartaoUsuario({ nome, cargo, imagem }) {
 const estilos = StyleSheet.create({
 
     cartao: {
-        backgroundColor: '#7e7e7eff',
-        padding: 16,
-        marginTop: 15,
-        borderRadius: 10,
-        alignItems: 'center',
+        padding: 46,
+        marginTop: 60,
+        borderRadius: 170,
+        alignItems: 'flex-start',
         shadowColor: '#000',
         shadowOpacity: 0.1,
-        shadowOffset: { widht: 0, height: 2 },
-        shadowRadius: 5,
-        elevation: 5,
+        shadowOffset: { width: 0, height: 9 },
+        shadowRadius: 10,
+        elevation: 15,
+     
 
     },
-    foto: { width: 80, height: 80, borderRadius: 40, marginBottom: 10, },
+    header: { flexDirection: 'row', alignItems: 'center', marginBottom: 10 },
+    foto: { width: 120, height: 120, borderRadius: 90, marginRight: 12 },
     
-    nome: { fontSize: 18, fontWeight: 'bold' },
-    descricao: { fontSize: 14, color: '#0c0b0bff', textAlign: 'center' }
+    nome: { fontSize: 30, fontWeight: 'bold', marginLeft: 0 },
+    descricao: { fontSize: 14, color: '#0c0b0bff', textAlign: 'center', alignSelf: 'center' }
 });
